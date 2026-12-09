@@ -1,0 +1,47 @@
+# Team cross-skill rules for BMad Method v7 (committed). BMad merges this file over each skill's
+# shipped customize.toml; keys a skill does not declare are skipped. Keep this file sparse.
+# Reference: https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/reference/configuration.md
+# Verify after editing: ask `bmad-customize` to check, or run resolve_customization.py --check
+# from _bmad/scripts/ (requires uv). Personal rules go in rules.user.toml (gitignored).
+
+# Every BMad workflow skill gets the AI Workbench facts sheet as standing context.
+[[rules]]
+id = "nvwb-platform-facts-workflows"
+match = "bmad-*"
+[rules.workflow]
+persistent_facts = ["file:{project-root}/docs/nvwb/agent-brief.md"]
+
+# Every named BMad agent (Mary, John, Sofia, Sally, Winston, Amelia, ...) gets it too.
+[[rules]]
+id = "nvwb-platform-facts-agents"
+match = "bmad-agent-*"
+[rules.agent]
+persistent_facts = ["file:{project-root}/docs/nvwb/agent-brief.md"]
+
+# Winston (architect): architecture must settle the AI Workbench environment decisions.
+[[rules]]
+id = "nvwb-architect"
+match = "bmad-agent-architect"
+[rules.agent]
+persistent_facts = ["file:{project-root}/docs/nvwb/bmad/architecture-checklist.md"]
+
+# Sofia (product owner): stories carry environment deltas and the required follow-up action.
+[[rules]]
+id = "nvwb-po-stories"
+match = "bmad-agent-po"
+[rules.agent]
+persistent_facts = ["file:{project-root}/docs/nvwb/bmad/story-checklist.md"]
+
+# Amelia (developer) and the build skills: AI Workbench definition of done.
+[[rules]]
+id = "nvwb-dev-agent"
+match = "bmad-agent-dev"
+[rules.agent]
+persistent_facts = ["file:{project-root}/docs/nvwb/bmad/dev-checklist.md"]
+
+[[rules]]
+id = "nvwb-build-workflows"
+match = "bmad-build*"
+[rules.workflow]
+persistent_facts = ["file:{project-root}/docs/nvwb/bmad/dev-checklist.md"]
+on_complete = "Run scripts/nvwb/lint.sh if any AI Workbench environment file changed, and state in the summary whether the user must rebuild, restart, or restart compose, plus any secret or mount they must configure."

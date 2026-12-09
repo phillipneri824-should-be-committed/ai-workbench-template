@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(python -m pip install *)",
+      "Bash(python3 -m pip install *)",
+      "Bash(conda install *)",
+      "Bash(apt install *)",
+      "Bash(apt-get install *)",
+      "Bash(git clone *)",
+      "Bash(git init *)",
+      "Read(**/secrets.env)",
+      "Read(~/.nvwb/project-runtime-info/**)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(docker *)",
+      "Bash(podman *)",
+      "Bash(*nvwb-cli delete *)",
+      "Bash(*nvwb-cli publish*)",
+      "Bash(*nvwb-cli push*)",
+      "Bash(*nvwb-cli pull --reset-to-remote*)",
+      "Bash(*nvwb-cli discard*)",
+      "Bash(*nvwb-cli install*)",
+      "Bash(*nvwb-cli create share-url*)",
+      "Bash(*nvwb-cli connect integration*)"
+    ],
+    "allow": [
+      "Bash(scripts/nvwb/status.sh*)",
+      "Bash(scripts/nvwb/lint.sh*)",
+      "Bash(*nvwb-cli status *)",
+      "Bash(*nvwb-cli list *)",
+      "Bash(*nvwb-cli version*)",
+      "Bash(*nvwb-cli validate *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/nvwb-session-context.sh" } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/nvwb-block-secrets.sh" } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [ { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/nvwb-change-impact.sh" } ] }
+    ]
+  }
+}

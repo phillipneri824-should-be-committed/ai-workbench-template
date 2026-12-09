@@ -1,0 +1,29 @@
+# --- AI Workbench managed entries ---
+.project/*
+!.project/spec.yaml
+!.project/configpacks
+data/scratch/*
+!data/scratch/.gitkeep
+
+# --- Python / Jupyter ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Secrets: never commit (AI Workbench keeps secret values outside the repo) ---
+.env
+*.env.local
+secrets.env
+
+# --- Agent tooling: personal, never shared ---
+.claude/settings.local.json
+_bmad/custom/*.user.toml
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db

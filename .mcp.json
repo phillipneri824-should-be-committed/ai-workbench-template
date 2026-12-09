@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nvidia-ai-workbench-docs": {
+      "type": "http",
+      "url": "https://docs.nvidia.com/ai-workbench/_mcp/server"
+    }
+  }
+}

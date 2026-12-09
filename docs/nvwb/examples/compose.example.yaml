@@ -1,0 +1,48 @@
+# Example AI Workbench compose stack. To enable: copy to ../../../compose.yaml (repo root) or deploy/compose.yaml.
+# AI Workbench auto-detects compose.yaml|compose.yml|docker-compose.y(a)ml at the root, then in deploy/.
+# Reference: https://docs.nvidia.com/ai-workbench/reference/projects/compose-reference
+# CLI compose commands require Docker (not Podman).
+services:
+  # Always runs (no profile). Exposed through the AI Workbench proxy.
+  api:
+    image: hashicorp/http-echo          # pin a specific tag in real projects
+    environment:
+      - NVWB_TRIM_PREFIX=true          # proxy strips PROXY_PREFIX (injected automatically)
+      - GREETING=${GREETING}           # non-sensitive project variable from variables.env
+    ports:
+      - "5678:5678"
+    command: ["-text=hello from the compose api"]
+    # Real services should define a healthcheck (http-echo is a shell-less image, so it can't):
+    # healthcheck: {test: ["CMD", "curl", "-f", "http://localhost:8000/health"], interval: 10s, timeout: 5s, retries: 5, start_period: 60s}
+
+  # Only runs when the "gpu" profile is selected. Pinned to GPU 0 so it can't collide with others.
+  gpu-worker:
+    image: nvidia/cuda:12.2.0-base-ubuntu22.04
+    profiles: [gpu]
+    runtime: nvidia
+    command: ["bash", "-c", "nvidia-smi && sleep infinity"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+        limits:
+          cpus: "2.0"
+          memory: 4G
+    # Secret exposed as a file at /run/secrets/NVIDIA_API_KEY (declare it in spec.yaml execution.secrets)
+    secrets:
+      - NVIDIA_API_KEY
+    environment:
+      - NVIDIA_API_KEY_FILE=/run/secrets/NVIDIA_API_KEY
+    volumes:
+      - model-cache:/opt/cache   # named volume, persists on this host only
+
+volumes:
+  model-cache:
+
+# Required form for AI Workbench secrets-as-files: the literal "HOME" is replaced at runtime.
+secrets:
+  NVIDIA_API_KEY:
+    environment: "HOME"

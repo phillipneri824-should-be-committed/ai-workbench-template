@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "sandbox": {
+    "enabled": true,
+    "enableWeakerNestedSandbox": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "filesystem": {
+      "denyWrite": [
+        "~/.claude/settings.json",
+        "~/.claude/.nvwb-managed.sha256",
+        "~/.claude.json",
+        "~/.claude/credentials.json",
+        "/project/.claude/settings.json",
+        "/project/.claude/settings.local.json",
+        "/project/.claude/hooks",
+        "/project/.claude/container",
+        "/project/onStart.bash"
+      ],
+      "denyRead": [
+        "~/.claude.json",
+        "~/.claude/credentials.json"
+      ]
+    }
+  },
+  "permissions": {
+    "additionalDirectories": [
+      "/project/",
+      "/tmp/"
+    ],
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(python -m pip install *)",
+      "Bash(python3 -m pip install *)",
+      "Bash(docker *)",
+      "Bash(podman *)"
+    ],
+    "ask": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Edit(//project/onStart.bash)",
+      "Edit(//project/preBuild.bash)",
+      "Edit(//project/postBuild.bash)",
+      "Write(//project/onStart.bash)",
+      "Write(//project/preBuild.bash)",
+      "Write(//project/postBuild.bash)"
+    ]
+  }
+}
